@@ -1,0 +1,19 @@
+application:
+  name: vikunja
+  pods:
+  - name: app
+    image: vikunja/vikunja:latest
+    path: /
+    servicePorts:
+    - 3456
+    vars:
+      VIKUNJA_DATABASE_TYPE: sqlite
+      VIKUNJA_SERVICE_FRONTENDURL: "https://relaxed-weasel-vikunja.cloud.nexlayer.ai"
+      VIKUNJA_SERVICE_JWT_SECRET: "f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1"
+    volumes:
+    - name: vikunja-data
+      mountPath: /app/vikunja/files
+      size: 5Gi
+    - name: vikunja-db
+      mountPath: /db
+      size: 5Gi
